@@ -1,6 +1,6 @@
 import css from "./App.module.css";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Toaster, toast } from "react-hot-toast";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 
@@ -54,9 +54,11 @@ export default function App() {
 
   const showNoResults = query && !isLoading && validMovies.length === 0;
 
+  useEffect(() => {
   if (showNoResults) {
     toast.error("No movies found for your request.");
   }
+}, [showNoResults]);
 
   return (
     <div className={css.app}>
